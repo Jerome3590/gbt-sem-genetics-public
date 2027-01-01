@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "scenario": "longitudinal_consensus_summary",
+  "records": [
+    {
+      "record_id": "SYN-SEM-001",
+      "factor_label": "FACTOR_ALPHA",
+      "env_label": "ENV_1",
+      "consensus_rank": 1,
+      "split_safe": true
+    },
+    {
+      "record_id": "SYN-SEM-002",
+      "factor_label": "FACTOR_BETA",
+      "env_label": "ENV_2",
+      "consensus_rank": 2,
+      "split_safe": true
+    },
+    {
+      "record_id": "SYN-SEM-003",
+      "factor_label": "FACTOR_GAMMA",
+      "env_label": "ENV_3",
+      "consensus_rank": 3,
+      "split_safe": true
+    }
+  ]
+}
