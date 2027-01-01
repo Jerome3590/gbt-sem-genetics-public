@@ -21,41 +21,42 @@ This staged framework bridges both worlds: **family-clustered GBT screening (`Tr
 ## 2. High-Level Architecture (GBT → Genetic SEM)
 
 ```mermaid
+%%{init: {'flowchart': {'htmlLabels': false, 'padding': 16, 'nodeSpacing': 32, 'rankSpacing': 42}}}%%
 flowchart TD
-  subgraph P1["1 · Cohort, Leakage Gate & Splits"]
-    A1["Synthetic Longitudinal Twin /<br/>SNP-GRM Panel"] --> A2["Pre-Index Leakage &<br/>Censoring Gate"]
-    A2 --> A3["Family-Clustered CV Folds<br/>(No Co-Twin Split)"]
+  subgraph P1["1. Cohort & Leakage Gate"]
+    A1["Synthetic Twin Panel\n+ SNP-GRM matrix"] --> A2["Pre-Index Leakage\n& Censoring Gate"]
+    A2 --> A3["Family-Clustered CV\nNo co-twin split"]
   end
 
-  subgraph P2["2 · Gradient-Boosted Trees Screening"]
-    A3 --> B1["GPU CatBoost + XGBoost-RF<br/>Cross-Fitted Ensemble"]
-    B1 --> B2["Dual-Model TreeSHAP<br/>Core Driver Ranking"]
-    B1 --> B3["Bounded Symbolic FFA<br/>Synergy Candidates"]
-    B2 --> B4["TreeSHAP ∩ FFA Candidate Set<br/>+ OOF Moderator M_hat(E, t)"]
+  subgraph P2["2. GBT Screening Layer"]
+    A3 --> B1["CatBoost + XGBoost-RF\nCross-fitted ensemble"]
+    B1 --> B2["Dual-Model TreeSHAP\nCore driver ranking"]
+    B1 --> B3["Bounded Symbolic FFA\nSynergy candidates"]
+    B2 --> B4["TreeSHAP ∩ FFA Set\nOOF Moderator M_hat(E,t)"]
     B3 --> B4
   end
 
-  subgraph P3["3 · Black-Box Bridge (Private Core)"]
-    B4 --> C1["Proprietary Temporal Scaling,<br/>Trajectory Alignment &<br/>Custom Consensus Weighting"]
+  subgraph P3["3. Private Core Black Box"]
+    B4 --> C1["Temporal & Consensus\nPrivate scaling & weights"]
   end
 
-  subgraph P4["4 · Confirmatory Genetic SEM (OpenMx · Unwarped Clock)"]
-    A3 --> D1["Cholesky ACE<br/>(Multivariate Decomposition)"]
-    C1 --> D2["Purcell / van der Sluis G×E<br/>(rGE Means Control)"]
-    C1 --> D3["mxGREML SNP-GRM<br/>Moderation"]
-    A3 --> D4["Dual Change Score<br/>(Unwarped Calendar Waves)"]
-    C1 --> D5["RAM Mediation & MR-DoC<br/>(PRS + Time Directionality)"]
-    A3 --> D6["Multigroup Invariance &<br/>WLS Liability-Threshold ACE"]
+  subgraph P4["4. Genetic SEM (OpenMx)"]
+    A3 --> D1["Cholesky ACE\nVariance decomposition"]
+    C1 --> D2["Purcell / vdSluis G×E\nrGE means control"]
+    C1 --> D3["mxGREML SNP-GRM\nModeration model"]
+    A3 --> D4["Dual Change Score\nUnwarped calendar waves"]
+    C1 --> D5["RAM Mediation & MR-DoC\nCausal directionality"]
+    A3 --> D6["Multigroup Invariance\n& WLS Liability ACE"]
   end
 
-  subgraph P5["5 · Synthesis & Contract QA"]
-    D1 --> E1["Causal Synthesis &<br/>What-If G×E Decision Matrix"]
+  subgraph P5["5. Synthesis & QA"]
+    D1 --> E1["Causal Synthesis &\nWhat-If G×E Matrix"]
     D2 --> E1
     D3 --> E1
     D4 --> E1
     D5 --> E1
     D6 --> E1
-    E1 --> E2["OpenAPI Contract Validation<br/>+ Hygiene Gate (pytest)"]
+    E1 --> E2["OpenAPI Validation\n+ pytest hygiene gate"]
   end
 
   style P1 fill:#eef4ff,stroke:#3b5b92
