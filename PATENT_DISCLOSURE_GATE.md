@@ -1,18 +1,22 @@
 # Patent & Public Disclosure Gate — `gbt-sem-genetics-public`
 
-**Current visibility posture:** **PUBLIC REPOSITORY** (signed off **2027-01-01**; strict black-box boundary enforced on all future PRs).
+**Current visibility posture:** **PUBLIC REPOSITORY** (updated **2027-01-01** to document standard published GBT and Genetic SEM methods while keeping proprietary internals strictly encapsulated).
 
-**Status note:** Signed off for public repository rollout on 2027-01-01 (proprietary modeling methodology remains encapsulated in the private core repository).
+## Publicly Documented (Standard Published Methods)
 
-## Encapsulated Black Box (Must Remain Private)
+- Gradient-Boosted Trees screening (`CatBoost`, `XGBoost-RF`, family-clustered CV, `TreeSHAP`, bounded `FFA` synergy concept)
+- Genetic Structural Equation Modeling suite (`OpenMx`: Cholesky ACE, Purcell / van der Sluis $G \times E$, `mxGREML`, Dual Change Score, RAM Mediation & `MR-DoC`, Multigroup Invariance & WLS Liability-Threshold ACE)
+- Sanitized `/v1/gbt-sem/synthesis` OpenAPI contract and 100% synthetic fixture
 
-- **Predictive & Structural Modeling Engine (proprietary temporal and structural modeling engine)**
-- Production infrastructure-as-code, credentials, deployment endpoints, and raw/production datasets live exclusively in the private core repository.
+## Encapsulated Private Core (Must Remain Private)
+
+- **Proprietary Temporal & Consensus Bridge** (custom dynamic temporal scaling parameters, trajectory alignment heuristics, custom consensus weighting)
+- Production `OpenMx` execution scripts, solver starting-value helpers, credentials, infrastructure configs, and raw/restricted cohort data loaders
 
 ## Pre-Merge Sign-Off Checklist (Required for Every Future PR)
 
-- [x] Verified that `README.md`, `openapi.yaml`, diagrams, and any demo description do **not** disclose *how* the novel technical mechanism works (protecting U.S. disclosure clocks and foreign filing rights).
-- [x] Confirmed any novel step is abstracted into a labeled black box inside the private core repository.
+- [x] Verified that `README.md`, `openapi.yaml`, diagrams, and fixtures do **not** disclose proprietary tuning formulas, internal heuristics, or raw cohort loaders.
+- [x] Confirmed proprietary temporal and consensus internals remain abstracted inside the private core repository.
 - [x] Verified `python scripts/hygiene_scan.py` exited `0` with zero findings.
 - [x] Verified `pytest -q` passed on synthetic fixtures.
-- [x] Completed manual fresh-eye check on `git log --stat` before initial public rollout (inspect any newly added screenshots/recordings for background file paths, env vars, or private URLs).
+- [x] Completed manual fresh-eye check on `git log --stat` and any newly added screenshots/recordings.

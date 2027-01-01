@@ -1,8 +1,7 @@
-"""Automated validation tests for the public repository repository."""
+"""Automated validation tests for the GBT + Genetic SEM public repository."""
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 import sys
 import pytest
@@ -25,15 +24,33 @@ def test_synthetic_fixture_is_valid_and_marked_synthetic() -> None:
     resp = load_synthetic_response()
     assert resp["status"] == "ok"
     assert resp["synthetic"] is True
-    assert resp["record_count"] >= 2
-    assert len(resp["sample_records"]) >= 2
+    assert resp["record_count"] == 4
+    assert len(resp["sample_records"]) == 4
+
+
+def test_gbt_and_genetic_sem_contract_fields() -> None:
+    resp = load_synthetic_response()
+    expected_sem = {
+        "Purcell_GxE_ACE",
+        "mxGREML_SNP_GRM",
+        "Dual_Change_Score",
+        "MR_DoC_Mediation",
+    }
+    assert set(resp["sem_models_covered"]) == expected_sem
+    for rec in resp["sample_records"]:
+        gbt = rec["gbt_screening"]
+        sem = rec["sem_confirmation"]
+        assert {"CatBoost", "XGBoost-RF"}.issubset(set(gbt["models"]))
+        assert gbt["family_clustered_cv"] is True
+        assert sem["engine"] == "OpenMx"
+        assert sem["unwarped_calendar_clock"] is True
 
 
 def test_openapi_contract_parses_cleanly() -> None:
     spec = yaml.safe_load((ROOT / "openapi.yaml").read_text(encoding="utf-8"))
     assert str(spec["openapi"]).startswith("3.")
     assert spec["info"]["title"]
-    assert spec["paths"]
+    assert "/v1/gbt-sem/synthesis" in spec["paths"]
 
 
 def test_validate_required_fields_rejects_missing_keys() -> None:

@@ -1,28 +1,87 @@
 {
   "schema_version": "1.0.0",
   "synthetic": true,
-  "scenario": "longitudinal_consensus_summary",
+  "scenario": "gbt_to_genetic_sem_synthesis",
   "records": [
     {
       "record_id": "SYN-SEM-001",
       "factor_label": "FACTOR_ALPHA",
-      "env_label": "ENV_1",
-      "consensus_rank": 1,
-      "split_safe": true
+      "env_label": "ENV_EXPOSURE_1",
+      "gbt_screening": {
+        "models": ["CatBoost", "XGBoost-RF"],
+        "consensus_method": "TreeSHAP ∩ FFA",
+        "consensus_rank": 1,
+        "oof_moderator_score": 0.74,
+        "family_clustered_cv": true
+      },
+      "sem_confirmation": {
+        "sem_model": "Purcell_GxE_ACE",
+        "engine": "OpenMx",
+        "unwarped_calendar_clock": true,
+        "h2_estimate": 0.58,
+        "gxe_moderation_detected": true,
+        "causal_direction_status": "moderation_confirmed_synthetic"
+      }
     },
     {
       "record_id": "SYN-SEM-002",
       "factor_label": "FACTOR_BETA",
-      "env_label": "ENV_2",
-      "consensus_rank": 2,
-      "split_safe": true
+      "env_label": "ENV_EXPOSURE_2",
+      "gbt_screening": {
+        "models": ["CatBoost", "XGBoost-RF"],
+        "consensus_method": "TreeSHAP ∩ FFA",
+        "consensus_rank": 2,
+        "oof_moderator_score": 0.61,
+        "family_clustered_cv": true
+      },
+      "sem_confirmation": {
+        "sem_model": "mxGREML_SNP_GRM",
+        "engine": "OpenMx",
+        "unwarped_calendar_clock": true,
+        "h2_estimate": 0.43,
+        "gxe_moderation_detected": true,
+        "causal_direction_status": "snp_moderation_confirmed_synthetic"
+      }
     },
     {
       "record_id": "SYN-SEM-003",
       "factor_label": "FACTOR_GAMMA",
-      "env_label": "ENV_3",
-      "consensus_rank": 3,
-      "split_safe": true
+      "env_label": "ENV_EXPOSURE_3",
+      "gbt_screening": {
+        "models": ["CatBoost", "XGBoost-RF"],
+        "consensus_method": "TreeSHAP ∩ FFA",
+        "consensus_rank": 3,
+        "oof_moderator_score": 0.52,
+        "family_clustered_cv": true
+      },
+      "sem_confirmation": {
+        "sem_model": "Dual_Change_Score",
+        "engine": "OpenMx",
+        "unwarped_calendar_clock": true,
+        "h2_estimate": 0.51,
+        "gxe_moderation_detected": false,
+        "causal_direction_status": "coupling_detected_synthetic"
+      }
+    },
+    {
+      "record_id": "SYN-SEM-004",
+      "factor_label": "FACTOR_DELTA",
+      "env_label": "ENV_EXPOSURE_4",
+      "gbt_screening": {
+        "models": ["CatBoost", "XGBoost-RF"],
+        "consensus_method": "TreeSHAP ∩ FFA",
+        "consensus_rank": 4,
+        "oof_moderator_score": 0.47,
+        "family_clustered_cv": true
+      },
+      "sem_confirmation": {
+        "sem_model": "MR_DoC_Mediation",
+        "engine": "OpenMx",
+        "unwarped_calendar_clock": true,
+        "h2_estimate": 0.39,
+        "gxe_moderation_detected": true,
+        "causal_direction_status": "direction_resolved_synthetic"
+      }
     }
   ]
 }

@@ -1,17 +1,19 @@
 openapi: 3.1.0
 info:
-  title: "Longitudinal GxE Modeling Framework — Public API Contract"
+  title: "GBT (TreeSHAP ∩ FFA) + Genetic SEM Framework API Contract"
   version: "1.0.0"
   description: >
-    Sanitized input/output contract only. Internal transformations and scoring
-    mechanisms remain encapsulated in the private core repository.
+    Sanitized input/output contract illustrating the handoff between Gradient-Boosted
+    Trees screening (CatBoost + XGBoost-RF, TreeSHAP ∩ FFA) and confirmatory Genetic
+    Structural Equation Modeling (OpenMx). Internal temporal scaling, consensus weights,
+    and production model scripts remain encapsulated in the private core repository.
 servers:
   - url: "https://sandbox.example.invalid"
     description: "Synthetic-only placeholder server (no production endpoints published)"
 paths:
-  /v1/modeling/summary:
+  /v1/gbt-sem/synthesis:
     post:
-      summary: "Return consensus summary schema fields for a synthetic longitudinal cohort run."
+      summary: "Return synthetic GBT screening and Genetic SEM confirmation records."
       parameters:
         - name: X-API-Key
           in: header
@@ -25,10 +27,28 @@ paths:
           application/json:
             schema:
               type: object
+              required: [cohort_id, waves]
+              properties:
+                cohort_id:
+                  type: string
+                  example: "SYN-COHORT-A"
+                waves:
+                  type: integer
+                  minimum: 2
+                  example: 5
+                sem_models:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - Purcell_GxE_ACE
+                      - mxGREML_SNP_GRM
+                      - Dual_Change_Score
+                      - MR_DoC_Mediation
             example: {"cohort_id": "SYN-COHORT-A", "waves": 5}
       responses:
         "200":
-          description: "Sanitized synthetic contract response"
+          description: "Sanitized synthetic GBT -> Genetic SEM synthesis response"
           headers:
             X-RateLimit-Remaining:
               schema:
@@ -48,10 +68,63 @@ paths:
                     enum: [true]
                   scenario:
                     type: string
-                    example: "longitudinal_consensus_summary"
+                    example: "gbt_to_genetic_sem_synthesis"
                   records:
                     type: array
                     items:
                       type: object
+                      required: [record_id, factor_label, env_label, gbt_screening, sem_confirmation]
+                      properties:
+                        record_id:
+                          type: string
+                          example: "SYN-SEM-001"
+                        factor_label:
+                          type: string
+                          example: "FACTOR_ALPHA"
+                        env_label:
+                          type: string
+                          example: "ENV_STRESSOR_1"
+                        gbt_screening:
+                          type: object
+                          required: [models, consensus_method, consensus_rank, oof_moderator_score, family_clustered_cv]
+                          properties:
+                            models:
+                              type: array
+                              items:
+                                type: string
+                              example: ["CatBoost", "XGBoost-RF"]
+                            consensus_method:
+                              type: string
+                              example: "TreeSHAP ∩ FFA"
+                            consensus_rank:
+                              type: integer
+                              example: 1
+                            oof_moderator_score:
+                              type: number
+                              example: 0.74
+                            family_clustered_cv:
+                              type: boolean
+                              enum: [true]
+                        sem_confirmation:
+                          type: object
+                          required: [sem_model, engine, unwarped_calendar_clock, h2_estimate, gxe_moderation_detected, causal_direction_status]
+                          properties:
+                            sem_model:
+                              type: string
+                              example: "Purcell_GxE_ACE"
+                            engine:
+                              type: string
+                              example: "OpenMx"
+                            unwarped_calendar_clock:
+                              type: boolean
+                              enum: [true]
+                            h2_estimate:
+                              type: number
+                              example: 0.58
+                            gxe_moderation_detected:
+                              type: boolean
+                            causal_direction_status:
+                              type: string
+                              example: "confirmed_synthetic"
         "429":
           description: "Rate limit exceeded"
