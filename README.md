@@ -20,51 +20,9 @@ This staged framework bridges both worlds: **family-clustered GBT screening (`Tr
 
 ## 2. High-Level Architecture (GBT → Genetic SEM)
 
-```mermaid
-%%{init: {'flowchart': {'htmlLabels': false, 'padding': 16, 'nodeSpacing': 32, 'rankSpacing': 42}}}%%
-flowchart TD
-  subgraph P1["1. Cohort & Leakage Gate"]
-    A1["Synthetic Twin Panel\n+ SNP-GRM matrix"] --> A2["Pre-Index Leakage\n& Censoring Gate"]
-    A2 --> A3["Family-Clustered CV\nNo co-twin split"]
-  end
+![GBT and Genetic SEM Architecture & Workflow](docs/architecture.svg)
 
-  subgraph P2["2. GBT Screening Layer"]
-    A3 --> B1["CatBoost + XGBoost-RF\nCross-fitted ensemble"]
-    B1 --> B2["Dual-Model TreeSHAP\nCore driver ranking"]
-    B1 --> B3["Bounded Symbolic FFA\nSynergy candidates"]
-    B2 --> B4["TreeSHAP ∩ FFA Set\nOOF Moderator M_hat(E,t)"]
-    B3 --> B4
-  end
-
-  subgraph P3["3. Private Core Black Box"]
-    B4 --> C1["Temporal & Consensus\nPrivate scaling & weights"]
-  end
-
-  subgraph P4["4. Genetic SEM (OpenMx)"]
-    A3 --> D1["Cholesky ACE\nVariance decomposition"]
-    C1 --> D2["Purcell / vdSluis G×E\nrGE means control"]
-    C1 --> D3["mxGREML SNP-GRM\nModeration model"]
-    A3 --> D4["Dual Change Score\nUnwarped calendar waves"]
-    C1 --> D5["RAM Mediation & MR-DoC\nCausal directionality"]
-    A3 --> D6["Multigroup Invariance\n& WLS Liability ACE"]
-  end
-
-  subgraph P5["5. Synthesis & QA"]
-    D1 --> E1["Causal Synthesis &\nWhat-If G×E Matrix"]
-    D2 --> E1
-    D3 --> E1
-    D4 --> E1
-    D5 --> E1
-    D6 --> E1
-    E1 --> E2["OpenAPI Validation\n+ pytest hygiene gate"]
-  end
-
-  style P1 fill:#eef4ff,stroke:#3b5b92
-  style P2 fill:#fff6ea,stroke:#c27803
-  style P3 fill:#f3f4f6,stroke:#6b7280,stroke-dasharray: 5 5
-  style P4 fill:#f5efff,stroke:#6b3fa0
-  style P5 fill:#eefaf4,stroke:#2e7d5b
-```
+*Diagram source:* [`docs/architecture.d2`](docs/architecture.d2) (compiled with D2 `v0.9.0`).
 
 *Encapsulated private component:* **Proprietary Temporal & Consensus Bridge** (custom dynamic temporal scaling, trajectory alignment heuristics, consensus weighting, production `OpenMx` execution scripts, and raw study data loaders).
 

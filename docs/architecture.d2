@@ -1,0 +1,115 @@
+direction: down
+
+classes: {
+  box: {
+    style: {
+      fill: "#ffffff"
+      stroke: "#94a3b8"
+      stroke-width: 1
+      border-radius: 8
+      font-color: "#0f172a"
+      font-size: 15
+    }
+  }
+}
+
+p1: "1. Cohort & Leakage Gate" {
+  style: {
+    fill: "#eef4ff"
+    stroke: "#3b5b92"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  a1: "Synthetic Twin Panel\n+ SNP-GRM matrix" {class: box}
+  a2: "Pre-Index Leakage\n& Censoring Gate" {class: box}
+  a3: "Family-Clustered CV\nNo co-twin split" {class: box}
+  a1 -> a2 -> a3
+}
+
+p2: "2. GBT Screening Layer" {
+  style: {
+    fill: "#fff6ea"
+    stroke: "#c27803"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  b1: "CatBoost + XGBoost-RF\nCross-fitted ensemble" {class: box}
+  b2: "Dual-Model TreeSHAP\nCore driver ranking" {class: box}
+  b3: "Bounded Symbolic FFA\nSynergy candidates" {class: box}
+  b4: "TreeSHAP ∩ FFA Set\nOOF Moderator M_hat(E,t)" {class: box}
+  b1 -> b2 -> b4
+  b1 -> b3 -> b4
+}
+
+p3: "3. Private Core (Black Box)" {
+  style: {
+    fill: "#f3f4f6"
+    stroke: "#6b7280"
+    stroke-width: 2
+    stroke-dash: 5
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  c1: "Temporal & Consensus\nPrivate scaling & weights" {class: box}
+}
+
+p4: "4. Genetic SEM (OpenMx)" {
+  style: {
+    fill: "#f5efff"
+    stroke: "#6b3fa0"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  d1: "Cholesky ACE\nVariance decomposition" {class: box}
+  d2: "Purcell / vdSluis G×E\nrGE means control" {class: box}
+  d3: "mxGREML SNP-GRM\nModeration model" {class: box}
+  d4: "Dual Change Score\nUnwarped calendar waves" {class: box}
+  d5: "RAM Mediation & MR-DoC\nCausal directionality" {class: box}
+  d6: "Multigroup Invariance\n& WLS Liability ACE" {class: box}
+}
+
+p5: "5. Synthesis & QA" {
+  style: {
+    fill: "#eefaf4"
+    stroke: "#2e7d5b"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  e1: "Causal Synthesis &\nWhat-If G×E Matrix" {class: box}
+  e2: "OpenAPI Validation\n+ pytest hygiene gate" {class: box}
+  e1 -> e2
+}
+
+p1.a3 -> p2.b1
+p2.b4 -> p3.c1
+p1.a3 -> p4.d1
+p3.c1 -> p4.d2
+p3.c1 -> p4.d3
+p1.a3 -> p4.d4
+p3.c1 -> p4.d5
+p1.a3 -> p4.d6
+p4.d1 -> p5.e1
+p4.d2 -> p5.e1
+p4.d3 -> p5.e1
+p4.d4 -> p5.e1
+p4.d5 -> p5.e1
+p4.d6 -> p5.e1
